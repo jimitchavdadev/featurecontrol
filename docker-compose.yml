@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: featurecontrol-postgres
+    environment:
+      POSTGRES_USER: featurecontrol
+      POSTGRES_PASSWORD: featurecontrol_dev_password
+      POSTGRES_DB: featurecontrol
+    ports:
+      - "16206:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U featurecontrol -d featurecontrol"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
