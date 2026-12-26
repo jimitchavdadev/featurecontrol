@@ -8,6 +8,7 @@ export default defineConfig({
     headless: true,
     launchOptions: {
       executablePath: '/home/zoro/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell',
+      args: ['--disable-dev-shm-usage'],
     },
   },
 });
